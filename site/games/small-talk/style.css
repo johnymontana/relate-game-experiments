@@ -1,0 +1,12 @@
+@font-face{font-family:"Young Serif";font-display:swap;src:url(../../vendor/fonts/young-serif-400.woff2) format("woff2")}
+.play[data-game=small-talk]{--bg:#24544a;--fg:#fdf3da;--panel:#173a35;--line:#3f7466;--accent:#ffc857;--on-accent:#2b1b00;--display:"Young Serif",Georgia,serif}
+.st-road{stroke:#c9a86a;stroke-width:9;stroke-linecap:round;opacity:.5}
+.st-tonight{stroke:#fff;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;fill:none}
+.st-name{font-size:14px;font-weight:700;fill:#fdf3da;text-anchor:middle;paint-order:stroke;stroke:#1b433b;stroke-width:4px;stroke-linejoin:round}
+.st-pick{fill:none;stroke:#ffc857;stroke-width:4}
+.st-head{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.st-head svg{width:56px;height:56px}
+.st-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:15px}
+.st-chain b{padding:2px 8px;border-radius:7px;background:#2e6256}
+.st-chain b.root{background:#ffc857;color:#2b1b00}.st-chain b.you{background:#d9563b}
+.st-chain span{opacity:.75}

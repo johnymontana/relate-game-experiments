@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relate Game Cabinet</title>
+<meta name="claude:search" content="A cabinet of playable browser games, each running on several Relate graph databases at once. Pick a poster to play: gossip in a village, dodge hunters in a crypt, fork timelines, breed dragons, plan heists. A side panel shows every database live. Like a small indie arcade with a query inspector.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Playable browser games, each built on several Relate graph databases running in the page.">
+<link rel="stylesheet" href="styles/base.css">
+</head>
+<body>
+<div id="boot">
+  <h1>Relate Game Cabinet</h1>
+  <p id="boot-text">Loading the database engine. It runs in this page, so nothing you do leaves your device.</p>
+  <progress id="boot-bar" max="1" value="0" aria-label="Loading"></progress>
+</div>
+<div id="app"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.play[data-game=fogline]{--bg:#4f7480;--fg:#fbf4df;--panel:#26414a;--line:#5d828d;--accent:#f0bd3a;--on-accent:#2a1d00}
+.fl-cell{stroke:#26414a;stroke-width:3;stroke-linejoin:round}
+.fl-seat{fill:none;stroke-width:7;stroke-linejoin:round;pointer-events:none}
+.fl-goal{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:3 8;stroke-linecap:round;pointer-events:none}
+.fl-name{font:700 15px var(--display);text-anchor:middle;pointer-events:none;letter-spacing:.3px}
+.fl-num{font:700 19px var(--display);text-anchor:middle;pointer-events:none}
+.fl-bar{display:grid;gap:5px}
+.fl-bar div{display:grid;grid-template-columns:74px 1fr 26px;gap:8px;align-items:center;font-size:15px}
+.fl-bar i{height:12px;border-radius:3px;background:var(--c)}
+@media(max-width:779px){.fl-bar{grid-template-columns:1fr 1fr;gap:4px 12px}.fl-bar div{grid-template-columns:58px 1fr 20px}}
