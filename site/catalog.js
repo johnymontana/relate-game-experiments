@@ -97,4 +97,15 @@ export const GAMES = [
       'When two recipes fit, the more demanding one wins.'],
     dbs: [['The Hearth Book', '#e0a03a', 'a read-only .rl file with its own things and recipes'], ['Tide, Peak and Moon', '#4fa3b5', 'three more, opened as you earn them'], ['Your notes', '#f0cf6b', 'what you found and what it came from']],
   },
+  {
+    slug: 'archipelago', title: 'Archipelago', kind: 'Ecology', count: '5 to 6 databases', time: '6 min',
+    line: 'Every island is a food web in its own database. Move two foxes and watch what falls over.',
+    goal: 'Keep enough kinds of life going across the islands until the last year.',
+    how: ['Tap an animal or plant to see what it eats and what eats it. Green rings are its food, red rings its hunters.',
+      'Then tap an island one current away. The forecast copies both islands and runs the copies five years ahead.',
+      'Send the ferry if you like what you see. It carries two at a time.',
+      'Too many mouths and the food runs out. Too few hunters and the grazers eat everything.',
+      'A crown marks a species that somebody there cannot live without.'],
+    dbs: [['Almanac', '#f7e6a1', 'what eats what, anywhere'], ['Atlas', '#ffffff', 'islands, currents and the ferry log'], ['One per island', '#f4a259', 'who lives there, and who eats whom'], ['Forecasts', '#b388c9', 'copies, run ahead and thrown away']],
+  },
 ];

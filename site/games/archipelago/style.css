@@ -1,0 +1,12 @@
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(../../vendor/fonts/baloo-2-700.woff2) format("woff2")}
+.play[data-game=archipelago]{--bg:#17b3b5;--fg:#fff;--panel:#064c5a;--line:#2c7f8c;--accent:#ffd447;--on-accent:#06323b;--display:"Baloo 2",sans-serif}
+.play[data-game=archipelago] .bar h1{font-size:26px;line-height:1.2}
+.ar-num{font:700 14px var(--display);text-anchor:middle;pointer-events:none}
+.ar-name{font:700 18px var(--display);text-anchor:middle;pointer-events:none;fill:#06323b}
+.ar-fc{display:grid;gap:8px}
+.ar-fc h3{margin:0;font:700 18px/1.1 var(--display)}
+.ar-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:4px 12px}
+.ar-row{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:end;font-size:14px;line-height:1.2}
+.ar-row.dead{color:#ffb3a5}.ar-row.new{color:#ffe58a}
+.ar-row svg{width:100%;height:20px}
+@media(max-width:779px){.play[data-game=archipelago] .side{max-height:40dvh}}
