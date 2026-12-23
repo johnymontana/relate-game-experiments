@@ -18,7 +18,11 @@ export function start(ctx) {
   const list = h('div', { class: 'gr-list' }); const side = h('div', { class: 'side' });
   ctx.stage.append(h('div', { class: 'split' }, h('div', { class: 'board' }, list), side));
   async function deal() {
-    bytes ??= Object.fromEntries(await Promise.all(PACKS.map(async (p) => { const r = await fetch(new URL(`./packs/${p}.rl`, import.meta.url)); if (!r.ok) throw new Error(`The ${p} book did not load (${r.status}).`); return [p, new Uint8Array(await r.arrayBuffer())]; })));
+    bytes ??= Object.fromEntries(await Promise.all(PACKS.map(async (p) => {
+      const r = await fetch(new URL(`./packs/${p}.rl.txt`, import.meta.url)); // the bundle in base64: see scripts/paths.mjs
+      if (!r.ok) throw new Error(`The ${p} book did not load (${r.status}).`);
+      return [p, Uint8Array.from(atob((await r.text()).trim()), (c) => c.charCodeAt(0))];
+    })));
     if (dead) return; g = new Grimoire(ctx.world(), { bytes, seed: ctx.newSeed() }); a = b = null; focus = null; latest = null; said = h('p', {}, 'Every order wants a thing, or a kind of thing. Tap two jars and mix them.'); draw();
   }
   function tap(id) { if (a === id) { a = b; b = null; } else if (b === id) b = null; else if (!a) a = id; else if (!b) b = id; else { a = id; b = null; } if (a) said = null; draw(); }

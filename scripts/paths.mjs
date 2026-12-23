@@ -22,3 +22,6 @@ export function vendored() {
   for (const name of new Set(FONTS.map((f) => f[0]))) files.push([`vendor/fonts/${name}-LICENSE.txt`, nm(`@fontsource/${name}/LICENSE`)]);
   return files;
 }
+
+/** Recipe books go out as base64 text (hearth.rl.txt for hearth.rl): some static hosts refuse file types they do not know. */
+export const asText = (rl) => fs.readFileSync(rl).toString('base64');

@@ -57,6 +57,7 @@ ORDER BY weight DESC LIMIT 1
 
 The `.rl` files are built with Relate's Python package by [`build_rl.py`](../../../scripts/packs/build_rl.py). The WebAssembly build cannot
 read the Parquet snapshots Python writes by default, so the script asks for JSON ones.
+They reach the browser as base64 text (`hearth.rl.txt`), because some static hosts refuse file types they do not know.
 
 <!-- measured:grimoire -->
 ## Measured

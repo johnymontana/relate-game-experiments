@@ -28,7 +28,7 @@ export function start(ctx) {
         return s('g', { transform: `translate(${x} ${y})` },
           s('g', tappable(`${name}, ${plural(folk.length, 'kind')}${goal ? ', the ferry can go there' : ''}`, () => tapIsle(name), { 'data-isle': name }),
             s('path', { d: coast(name, rx * 1.09, ry * 1.13), fill: '#8fe3df' }), s('path', { d: coast(name, rx, ry), fill: '#ffe2a0', stroke: to === name ? '#ffd447' : goal ? '#fff' : 'none', 'stroke-width': to === name ? 8 : 5, 'stroke-dasharray': goal && to !== name ? '4 10' : null, 'stroke-linecap': 'round' }), s('path', { d: coast(name, rx * 0.93, ry * 0.92), fill: '#b9e07a' }),
-            s('text', { class: 'ar-name', y: -ry * 0.98 + 17 }, name)),
+            s('text', { class: 'ar-name', y: Math.max(-ry * 0.98 + 17, 21 - y) }, name)),
           folk.map((f, i) => { const row = Math.floor(i / cols); const inRow = Math.min(cols, folk.length - row * cols); const cx = ((i % cols) - (inRow - 1) / 2) * cell; const cy = (row - (rows - 1) / 2) * cell + 9; const me = pick && pick.isle === name && pick.k === f.id; const ring = me ? '#fff' : chosen?.eats.includes(f.id) ? '#3da33a' : chosen?.hunters.includes(f.id) ? '#e33f31' : null;
             return s('g', { ...tappable(`${SPECIES[f.id].name} on ${name}, ${f.n}`, (e) => { e.stopPropagation(); tapKind(name, f.id); }, { 'data-id': `${name}.${f.id}` }), transform: `translate(${cx} ${cy}) scale(${k})` },
               s('rect', { x: -24, y: -24, width: 48, height: 48, fill: 'transparent' }), ring && s('circle', { r: 23, fill: me ? '#fff' : 'none', stroke: ring, 'stroke-width': 4 }),

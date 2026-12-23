@@ -338,7 +338,7 @@ Grouped by pattern, with the databases each would open. The first two were desig
   *Gossamer* (2023) describes simulating gossip as a problem that is still open. Small Talk follows both, with one database for each belief store.
 - **Possible locations.** *Scotland Yard* programs keep the set of stations where the fugitive could be (Nijssen and Winands, 2012). Night Line gives every detective their own set.
 - **Graph grammars.** *Unexplored* builds its dungeons from about 5,000 graph and tile rewriting rules, an approach developed by Joris Dormans. Rulebound hands some of the rules to the player.
-- **Facts and queries for dialogue.** Valve's system for *Left 4 Dead 2* and *Dota 2* picks lines by matching a set of facts against rules (Ruskin, GDC 2012).
+- **Facts and queries for dialogue.** Valve's system for *Left 4 Dead 2* and other Valve games picks lines by matching a set of facts against rules (Ruskin, GDC 2012).
 - **Graph databases at studios.** *Here Be Monsters* used Neo4j to understand how changing one item moves the price of everything made from it.
 - **Games on databases.** *Civilization VI* assembles its rules, setup and text as separate SQLite databases that mods patch with SQL. *BitCraft Online* runs on SpacetimeDB, a database that is also the game server.
 - **Relationships in engines.** flecs, jecs and others added entity relationships to ECS. flecs can follow transitive ones in queries.
