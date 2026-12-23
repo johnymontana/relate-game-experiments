@@ -41,6 +41,28 @@ export async function loadInBrowser(base, onProgress = () => {}) {
   return performance.now() - t0;
 }
 
+/**
+ * The first use of each kind of statement is slow (40 to 160 ms), because the browser is still compiling that part
+ * of the engine. These steps use most kinds once on a throwaway database, so a menu can spend the time instead of
+ * the first turn of a game. Each step is its own task: run one per idle moment and stop whenever you like.
+ */
+export function* warmUp() {
+  const db = new RelateDb(); const q = (c, p) => db.execute(c, p ? JSON.stringify(p) : null);
+  try {
+    yield q('CREATE CONSTRAINT FOR (n:W) REQUIRE n.id IS UNIQUE');
+    yield q('UNWIND $nodes AS n CREATE (x:$(n.l)) SET x = n.p WITH collect(x) AS xs UNWIND $rels AS r WITH xs[r.s] AS a, xs[r.t] AS b, r CREATE (a)-[e:$(r.y)]->(b) SET e = r.p',
+      { nodes: [0, 1, 2, 3].map((id) => ({ l: ['W'], p: { id, on: true } })), rels: [0, 1, 2].map((s) => ({ s, t: s + 1, y: 'R', p: { n: s } })) });
+    yield q('MATCH (n) RETURN elementId(n) AS i, labels(n) AS l, properties(n) AS p');
+    yield q('MATCH (a)-[r]->(b) RETURN elementId(a) AS s, elementId(b) AS t, type(r) AS y, properties(r) AS p');
+    yield q('MATCH p = ANY SHORTEST (a:W {id: 0})-[:R]-+(b:W) WHERE a <> b RETURN b.id AS id, [n IN nodes(p) | n.id] AS via ORDER BY length(p), id');
+    yield q('MATCH ANY SHORTEST (a:W {id: 0}) ((x)-[:R]-(y WHERE y.on))* (b:W) RETURN b.id');
+    yield q('MATCH (a:W)-[:R]->{0,3}(b) RETURN DISTINCT b.id AS id, count(*) AS c, max(b.id) AS m');
+    yield q('MATCH (a:W) OPTIONAL MATCH (a)-[r:R]->(b) WITH a, sum(b.id) AS s, collect(b.id) AS c RETURN a.id AS id, s, c, [(a)-[:R]->(z) | z.id] AS n, CASE WHEN COUNT { (a)--() } > 1 THEN 1 ELSE 0 END AS k, EXISTS { (a)-[:R]->() } AS e');
+    yield q('MERGE (a:W {id: 9}) ON CREATE SET a.on = false MERGE (b:W {id: 0}) MERGE (a)-[r:R]->(b) SET r.n = 1');
+    yield (db.begin(), q('MATCH (a:W {id: 9})-[r:R]->() DELETE r WITH a SET a.on = NOT a.on DETACH DELETE a'), db.rollback());
+  } finally { db.free(); }
+}
+
 export class CypherError extends Error {
   constructor(message, cypher, db) {
     super(`${db}: ${message}`);

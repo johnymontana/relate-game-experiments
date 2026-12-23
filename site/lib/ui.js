@@ -51,7 +51,8 @@ export function dialog(host, { title, body, actions = [{ id: 'ok', label: 'OK', 
     d.addEventListener('cancel', (e) => { e.preventDefault(); close(null); });
     host.append(d);
     d.showModal();
-    d.querySelector('.btn.main')?.focus();
+    d.querySelector('.btn.main')?.focus({ preventScroll: true });
+    d.scrollTop = 0;
   });
 }
 

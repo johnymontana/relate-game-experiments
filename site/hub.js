@@ -1,13 +1,8 @@
 // The front page: a wall of posters, hung by what the databases are doing in each game.
 import { h, s, clear, store } from './lib/ui.js';
 import { POSTERS } from './posters.js';
+import { ROOMS } from './catalog.js';
 
-const ROOMS = [
-  { title: 'One graph per mind', text: 'What is true sits in one database. What each villager, wraith, rival or detective believes sits in another, and they are often wrong.', games: ['small-talk', 'hollow', 'fogline', 'night-line'] },
-  { title: 'Worlds you can copy', text: 'Copy a database and you have a second timeline, or a forecast you can throw away.', games: ['both-ways', 'archipelago'] },
-  { title: 'One place, several layers', text: 'Doors, wires, guards and rules, each in a graph of its own.', games: ['layer-job', 'rulebound'] },
-  { title: 'Books that never met', text: 'Sources with different owners and different schemas. The game is in joining them, and in knowing how old each page is.', games: ['paper-trail', 'studbook', 'grimoire', 'star-ledger'] },
-];
 const INK = { 'small-talk': '#173a35', 'night-line': '#161616', 'star-ledger': '#22180a', archipelago: '#06323b', 'paper-trail': '#201812' };
 
 export function hub(app, games) {

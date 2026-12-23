@@ -56,7 +56,7 @@ export class Fogline {
       `MATCH (r:Region {owner: $s}) OPTIONAL MATCH (r)-[:BORDERS]-(n)
        WITH collect(r) + collect(n) AS rs UNWIND rs AS x
        RETURN DISTINCT x.id AS id, x.owner AS owner, x.troops AS troops, x.seat AS seat`, { s });
-    if (seen.length) this.intel[s].q('UNWIND $seen AS k MATCH (r:Region {id: k.id}) SET r.owner = k.owner, r.troops = k.troops, r.seat = k.seat, r.seen = $t REMOVE r.lie', { seen, t: this.turn });
+    if (seen.length) this.w.total.crossings++, this.intel[s].q('UNWIND $seen AS k MATCH (r:Region {id: k.id}) SET r.owner = k.owner, r.troops = k.troops, r.seat = k.seat, r.seen = $t REMOVE r.lie', { seen, t: this.turn });
   }
 
   supplied(s, db = this.field) { return new Set(db.col(SUPPLIED, { f: s })); }

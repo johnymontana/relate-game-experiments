@@ -1,0 +1,13 @@
+{
+  "name": "relate-game-bench",
+  "private": true,
+  "type": "module",
+  "description": "The same game questions asked of five in-browser stores. Kept apart so the games themselves install nothing extra.",
+  "scripts": { "start": "node run.mjs" },
+  "dependencies": {
+    "@ladybugdb/wasm-core": "0.24.0",
+    "@sqlite.org/sqlite-wasm": "3.55.0-build1",
+    "graphology": "0.26.0",
+    "graphology-shortest-path": "2.1.0"
+  }
+}

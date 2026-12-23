@@ -131,3 +131,11 @@ export const GAMES = [
     dbs: [['Sector chart', '#e9b949', 'ports, lanes, plants, and which plant feeds which'], ['Your ledger', '#f4ead2', 'prices you saw and when, news, trades, cargo'], ['One market', '#5fb0a5', 'open only while you are docked, then written out and closed']],
   },
 ];
+
+// How the front page groups them: by what the databases are doing.
+export const ROOMS = [
+  { title: 'One graph per mind', text: 'What is true sits in one database. What each villager, wraith, rival or detective believes sits in another, and they are often wrong.', games: ['small-talk', 'hollow', 'fogline', 'night-line'] },
+  { title: 'Worlds you can copy', text: 'Copy a database and you have a second timeline, or a forecast you can throw away.', games: ['both-ways', 'archipelago'] },
+  { title: 'One place, several layers', text: 'Doors, wires, guards and rules, each in a graph of its own.', games: ['layer-job', 'rulebound'] },
+  { title: 'Books that never met', text: 'Sources with different owners and different schemas. The game is in joining them, and in knowing how old each page is.', games: ['paper-trail', 'studbook', 'grimoire', 'star-ledger'] },
+];

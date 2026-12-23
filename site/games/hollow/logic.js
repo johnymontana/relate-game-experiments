@@ -152,7 +152,7 @@ export class Hollow {
     return d === dx + dy ? y : null;
   }
 
-  learn(m, cell, at) { m.q('MATCH (q:Quarry), (c:Cell {id: $cell}) OPTIONAL MATCH (q)-[s:SEEN_AT]->() DELETE s SET q.at = $at CREATE (q)-[:SEEN_AT]->(c)', { cell, at }); }
+  learn(m, cell, at) { this.w.total.crossings++; m.q('MATCH (q:Quarry), (c:Cell {id: $cell}) OPTIONAL MATCH (q)-[s:SEEN_AT]->() DELETE s SET q.at = $at CREATE (q)-[:SEEN_AT]->(c)', { cell, at }); }
   belief(m) { return m.row('MATCH (q:Quarry)-[:SEEN_AT]->(c:Cell) RETURN c.id AS cell, q.at AS at'); }
 
   moveWraith(g, dt) {

@@ -1,5 +1,5 @@
 // Plays every game in a real browser, on a phone and on a desktop, and fails on any page error,
-// console error or sideways overflow. Usage: node scripts/playtest.mjs [slug ...] [--shots dir]
+// console error or sideways overflow. Usage: node scripts/playtest.mjs [slug ...] [--shots dir] [--scale 2]
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -11,6 +11,7 @@ try { pw = createRequire(import.meta.url)('playwright'); } catch { console.error
 const args = process.argv.slice(2);
 const at = args.indexOf('--shots');
 const shots = at >= 0 ? args.splice(at, 2)[1] : null;
+const sc = args.indexOf('--scale'); const scale = sc >= 0 ? Number(args.splice(sc, 2)[1]) : 1;
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const all = fs.globSync('*.mjs', { cwd: path.join(root, 'scripts/play') }).map((f) => f.slice(0, -4)).sort();
 const slugs = args.length ? args : all;
@@ -23,7 +24,7 @@ let failed = 0;
 
 async function one(slug, size) {
   const { default: play } = await import(`./play/${slug}.mjs`);
-  const cx = await browser.newContext({ ...SIZES[size], deviceScaleFactor: 1 });
+  const cx = await browser.newContext({ ...SIZES[size], deviceScaleFactor: scale });
   const page = await cx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));

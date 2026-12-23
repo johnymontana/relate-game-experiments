@@ -1,5 +1,5 @@
 // Router, hub and per-game harness. One page, one engine: moving between games never reloads the WASM.
-import { loadInBrowser, World } from './lib/relate.js';
+import { loadInBrowser, warmUp, World } from './lib/relate.js';
 import { h, s, clear, dialog, toaster, store } from './lib/ui.js';
 import { newSeed } from './lib/rng.js';
 import { Lens } from './lib/lens.js';
@@ -108,6 +108,11 @@ addEventListener('hashchange', route);
 engine.then((ms) => {
   arcade.ready = true; arcade.loadMs = ms;
   boot.remove();
+  // While somebody reads the menu, use each kind of statement once so that the first turn of a game is not the slow one.
+  if (params.has('cold')) return;
+  const steps = warmUp(); const idle = globalThis.requestIdleCallback ?? ((fn) => setTimeout(fn, 60));
+  const next = () => { if (arcade.world || steps.next().done) { steps.return(); arcade.warm = true; } else idle(next); };
+  idle(next);
 }).catch((err) => {
   arcade.errors.push(String(err));
   document.getElementById('boot-text').textContent = `The database engine could not start: ${err.message}. A current version of Chrome, Edge, Firefox or Safari is needed.`;

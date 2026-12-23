@@ -103,6 +103,7 @@ export class SmallTalk {
     const m = this.mind(id);
     if (p.trait === 'wary' && m.val('MATCH (:Person {me: true})<-[t:TOLD]-(x) RETURN count(DISTINCT x) AS c') < 2) return [];
     const done = m.col('MATCH (me:Person {me: true})-[:TOLD]-(x) RETURN DISTINCT x.id AS id');
+    this.w.total.crossings++; // what this mind remembers becomes a parameter of a question about the village
     return this.village.col(
       `MATCH (:Villager {id: $id})-[f:FRIEND]-(p:Villager) WHERE NOT p.id IN $done
        RETURN p.id AS id ORDER BY f.d LIMIT $n`, { id, done, n: p.trait === 'gossip' ? 9 : 1 });
@@ -111,6 +112,7 @@ export class SmallTalk {
   tell(a, b) {
     // Read the tale out of one mind, write it into another. The stranger is never mentioned.
     const tale = this.mind(a).q('MATCH (x:Person)-[t:TOLD]->(y:Person) WHERE x.me IS NULL RETURN x.id AS a, x.name AS an, y.id AS b, y.name AS bn, t.day AS day');
+    this.w.total.crossings++;
     tale.push({ a, an: this.byId.get(a).name, b, bn: this.byId.get(b).name, day: this.day });
     this.mind(b).q(
       `UNWIND $tale AS t
