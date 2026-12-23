@@ -2,7 +2,7 @@
 
 *Recipe books that have never met each other, and work together anyway.*
 
-![Grimoire on a phone](../../../docs/img/grimoire.png)
+<img src="../../../docs/img/grimoire.png" width="300" alt="Grimoire on a phone">
 
 Mix two things and see what you get. Fill three orders and you earn another recipe book. Every new book works on everything
 you already own, and your old books work on whatever the new one brings, although neither was written with the other in mind.
@@ -13,7 +13,7 @@ Play it at `#grimoire`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Pack
 
 | Database | Holds |
 |---|---|
-| `hearth`, `tide`, `peak`, `moon` | read-only `.rl` bundles: `(:Thing)-[:IS]->(:Trait)`, `(:Recipe)-[:FIRST|SECOND]->(slot)-[:WANTS]->(:Trait)`, `(:Recipe)-[:MAKES]->(:Thing)` |
+| `hearth`, `tide`, `peak`, `moon` | read-only `.rl` bundles: `(:Thing)-[:IS]->(:Trait)`, `(:Recipe)-[:FIRST\|SECOND]->(slot)-[:WANTS]->(:Trait)`, `(:Recipe)-[:MAKES]->(:Thing)` |
 | `save` | `(:Found)-[:MADE_FROM {recipe}]->(:Found)`, `(:Order)`: the only one that can be written to |
 
 Each pack is one file of 57 to 70 KB. The engine opens it from bytes and refuses to write to it.

@@ -2,7 +2,7 @@
 
 *Splitting time copies a database.* A puzzle about two worlds that never synchronise.
 
-![Both Ways on a phone](../../../docs/img/both-ways.png)
+<img src="../../../docs/img/both-ways.png" width="300" alt="Both Ways on a phone">
 
 Collect the gems and reach the exit. One world never has enough in it. Split time and you have two, identical at
 that moment and independent from then on. You can step between them at will, and what you carry comes with you.

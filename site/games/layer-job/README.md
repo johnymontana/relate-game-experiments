@@ -2,7 +2,7 @@
 
 *One building, four databases.* Cut the power in one and see what it does to the other three.
 
-![Layer Job on a phone](../../../docs/img/layer-job.png)
+<img src="../../../docs/img/layer-job.png" width="300" alt="Layer Job on a phone">
 
 Get into the vault room and out again. Doors, breakers, cameras and guards belong to four systems that were
 installed by four different contractors. They share the ids on the labels and nothing else.

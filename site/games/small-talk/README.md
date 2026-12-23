@@ -2,7 +2,7 @@
 
 *One database per mind.* Start a rumour, keep your name out of it.
 
-![Small Talk on a phone](../../../docs/img/small-talk.png)
+<img src="../../../docs/img/small-talk.png" width="300" alt="Small Talk on a phone">
 
 You have a few days to convince the magistrate that the steward stole the grain. Whisper to someone and the
 tale spreads overnight along friendships. The magistrate believes it only when different people tell her and

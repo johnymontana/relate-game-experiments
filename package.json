@@ -4,7 +4,6 @@
   "private": true,
   "description": "Playable browser games that each run on several Relate graph databases at once",
   "type": "module",
-  "license": "Apache-2.0",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
@@ -28,10 +27,8 @@
     "@fontsource/pirata-one": "5.3.1",
     "@fontsource/pixelify-sans": "5.3.1",
     "@fontsource/saira-condensed": "5.3.1",
-    "@fontsource/space-grotesk": "5.3.1",
     "@fontsource/special-elite": "5.3.1",
     "@fontsource/unbounded": "5.3.1",
-    "@fontsource/yeseva-one": "5.3.1",
     "@fontsource/young-serif": "5.3.1",
     "@relate/relate-wasm": "1.7.0"
   }

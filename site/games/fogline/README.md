@@ -2,7 +2,7 @@
 
 *Nobody can read anybody else's map.* A small territory war with honest fog of war and dishonest bluffs.
 
-![Fogline on a phone](../../../docs/img/fogline.png)
+<img src="../../../docs/img/fogline.png" width="300" alt="Fogline on a phone">
 
 Hold enough regions or take every rival capital. Everyone, you included, plans from their own database of what
 they last saw. A bluff writes a false garrison into every rival's database for one turn, and they plan around it.

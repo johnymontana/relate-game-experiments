@@ -2,7 +2,7 @@
 
 *Markets that sleep when nobody is looking.* A trader's database against eight ports that move on without it.
 
-![Star Ledger on a phone](../../../docs/img/star-ledger.png)
+<img src="../../../docs/img/star-ledger.png" width="300" alt="Star Ledger on a phone">
 
 Turn 160 credits into 2,500 in 24 days. Prices away from here are the ones you wrote down last time you visited, and news travels at the
 speed of ships.
@@ -13,7 +13,7 @@ Play it at `#star-ledger`. Code: [`logic.js`](logic.js), [`model.js`](model.js).
 
 | Database | Holds |
 |---|---|
-| `chart` | `(:Port)-[:LANE {days}]-(:Port)`, `(:Port)-[:HAS]->(:Plant)-[:MAKES|USES]->(:Good)`, `(:Plant)-[:FEEDS]->(:Plant)` |
+| `chart` | `(:Port)-[:LANE {days}]-(:Port)`, `(:Port)-[:HAS]->(:Plant)-[:MAKES\|USES]->(:Good)`, `(:Plant)-[:FEEDS]->(:Plant)` |
 | `ledger` | `(:Port)-[:QUOTED {day, buy, sell}]->(:Good)`, news, trades and cargo |
 | `market:<port>` | `(:Good {stock, norm})`, local plants, shocks. Open only while you are docked |
 

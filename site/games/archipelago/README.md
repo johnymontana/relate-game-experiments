@@ -2,7 +2,7 @@
 
 *Every island is a food web in its own database.* Move two foxes and watch what falls over.
 
-![Archipelago on a phone](../../../docs/img/archipelago.png)
+<img src="../../../docs/img/archipelago.png" width="300" alt="Archipelago on a phone">
 
 Three or four islands, twelve kinds of life, one ferry. Too many mouths and the food runs out. Too few hunters and the
 grazers eat everything. Keep enough species going until the last year.

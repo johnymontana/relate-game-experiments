@@ -2,7 +2,7 @@
 
 *Each detective keeps a different theory of where you are.* A chase across a transit map.
 
-![Night Line on a phone](../../../docs/img/night-line.png)
+<img src="../../../docs/img/night-line.png" width="300" alt="Night Line on a phone">
 
 Lift the parcels and reach a harbour. The detectives never see you. They see that *somebody* used a red-line ticket,
 and work out everywhere you could now be. Each one can read only one kind of ticket. After every move they compare

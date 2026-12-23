@@ -2,7 +2,7 @@
 
 *The dungeon was built by graph-rewriting rules. You found some of them.*
 
-![Rulebound on a phone](../../../docs/img/rulebound.png)
+<img src="../../../docs/img/rulebound.png" width="300" alt="Rulebound on a phone">
 
 A small roguelike without dice. Each floor grows from a single edge by applying rules: "between these two, put a locked gate,
 and put its key on this side". The cards in your hand are rules of the same kind, and playing one rewrites the floor you

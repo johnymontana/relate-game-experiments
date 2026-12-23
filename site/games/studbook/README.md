@@ -2,7 +2,7 @@
 
 *Every house keeps its own pedigree book, and one of them is lying.*
 
-![Dragon Studbook on a phone](../../../docs/img/studbook.png)
+<img src="../../../docs/img/studbook.png" width="300" alt="Dragon Studbook on a phone">
 
 Breed dragons for eight seasons. Buyers want particular traits and refuse foals that are too inbred. Buying a dragon
 copies its pedigree from the seller's book into yours, which is when you may find that your two best dragons share a

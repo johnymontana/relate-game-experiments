@@ -1,5 +1,6 @@
 // Plays every game in a real browser, on a phone and on a desktop, and fails on any page error,
 // console error or sideways overflow. Usage: node scripts/playtest.mjs [slug ...] [--shots dir] [--scale 2]
+// At a scale above 1 the pictures are meant for people, so pop-up messages are left out of them.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -29,7 +30,7 @@ async function one(slug, size) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
-  const shot = async (n) => { if (shots) await page.screenshot({ path: path.join(shots, `${slug}-${size}-${n}.png`) }); };
+  const shot = async (n) => { if (shots && scale > 1) await page.addStyleTag({ content: '.toasts{visibility:hidden}' }); if (shots) await page.screenshot({ path: path.join(shots, `${slug}-${size}-${n}.png`) }); };
   const t = Date.now();
   try {
     await page.goto(`${base}/?fast&nohelp${play.query ?? ''}#${slug}`);

@@ -2,7 +2,7 @@
 
 *Every hunter thinks with its own graph.* A real-time chase through a crypt.
 
-![The Hollow on a phone](../../../docs/img/hollow.png)
+<img src="../../../docs/img/hollow.png" width="300" alt="The Hollow on a phone">
 
 Put out every candle and reach the gate. Up to four wraiths hunt you, and each one only knows what it has seen,
 walked into, or been told by another wraith. Bar a passage behind you and a wraith will still plan its route

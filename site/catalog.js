@@ -120,7 +120,7 @@ export const GAMES = [
     dbs: [['Grammar', '#ff9d4d', 'every rule, stored as a before-and-after graph'], ['Mission', '#c9a6ff', 'the story of this floor, grown by those rules'], ['Dungeon', '#7fd0a4', 'what is really there'], ['Your memory', '#ffd45c', 'what you have seen, and when']],
   },
   {
-    slug: 'star-ledger', title: 'Star Ledger', kind: 'Trading', count: '3 databases, 8 more asleep', time: '10 min',
+    slug: 'star-ledger', title: 'Star Ledger', kind: 'Trading', count: '3 databases, 7 more asleep', time: '10 min',
     line: 'Buy low, sail on, sell high. Your prices are as old as your last visit.',
     goal: 'Turn 160 credits into 2,500 in 24 days.',
     how: ['Plants sell what they make cheaply, and pay well for what they need. Buying pushes a price up and selling pushes it down.',

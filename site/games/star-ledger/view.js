@@ -22,18 +22,27 @@ export function start(ctx) {
     if (!g) return [];
     const px = Math.max(44, w * 0.09); const pt = 44; const pb = 68; const wide = w > hh * 1.2; const P = (i) => { const [x, y] = g.d.at[i]; const [u, v] = wide ? [y, x] : [x, y]; return [px + u * (w - px * 2), pt + v * (hh - pt - pb)]; }; const r = Math.max(15, Math.min(30, Math.min(w, hh) * 0.055)); const far = g.days(); const quotes = new Map(PORTS.map((p) => [p, g.quotes(p)[0]?.day]));
     const hurt = story ? new Map([[story.port, 'closed'], ...g.knock(story.plant).map((k) => [k.port, k.good])]) : new Map();
+    // Labels go on last, above every planet, on whichever side of their own planet has the most room.
+    const says = (name) => { const short = hurt.get(name); const seen = quotes.get(name); return short ? (short === 'closed' ? 'stopped' : `short of ${short.toLowerCase()}`) : name === g.port ? 'docked' : seen ? (g.day === seen ? 'seen today' : `${plural(g.day - seen, 'day')} ago`) : 'never seen'; };
+    const taken = PORTS.map((_, i) => { const [x, y] = P(i); return [x - r - 4, y - r - 4, x + r + 4, y + r + 2, i]; }); const over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    const labels = PORTS.map((name, i) => {
+      const [x, y] = P(i); const text = says(name); const half = Math.max(name.length * 4.9, text.length * 3.7) + 3; const cx = Math.max(half + 4, Math.min(w - half - 4, x));
+      const spots = [[y + r + 6, 0], [y - r - 40, 60]].map(([top, cost]) => { const box = [cx - half, top, cx + half, top + 32]; return { box, top, cost: cost + (top < 2 || top + 32 > hh ? 1e4 : 0) + taken.reduce((n, b) => n + (b[4] === i ? 0 : over(box, b)), 0) }; }).sort((a, b) => a.cost - b.cost);
+      taken.push([...spots[0].box, -1]); const ink = { fill: INK, stroke: '#f3cf8a', 'stroke-width': 4, 'paint-order': 'stroke' };
+      return s('g', { 'pointer-events': 'none', transform: `translate(${cx} ${spots[0].top})` }, s('text', { class: 'sl-n', y: 13, ...ink }, name), s('text', { class: 'sl-s', y: 28, ...ink }, text));
+    });
     return [
       ['#e2a336', '#dc8f33', '#d47830', '#c4602d', '#a9492c'].map((c, i) => s('path', { d: `M0 ${hh * (0.3 + i * 0.17)}Q${w * 0.3} ${hh * (0.22 + i * 0.17)} ${w * 0.55} ${hh * (0.3 + i * 0.17)}T${w} ${hh * (0.26 + i * 0.17)}V${hh}H0z`, fill: i ? c : 'none' })),
       s('circle', { cx: w * 0.8, cy: hh * 0.2, r: Math.min(w, hh) * 0.3, fill: '#f0bd58' }), s('circle', { cx: w * 0.8, cy: hh * 0.2, r: Math.min(w, hh) * 0.21, fill: '#f7d488' }),
       s('g', { fill: '#fbf0d6' }, Array.from({ length: 46 }, (_, i) => { const R = rng(i * 57 + 3); const x = R.next() * w; const y = R.next() * hh; const q = 1 + R.next() * 2.4; return i % 5 ? s('circle', { cx: x, cy: y, r: q * 0.6 }) : s('path', { d: `M${x} ${y - q * 2.4}l${q * 0.6} ${q * 1.8} ${q * 1.8} ${q * 0.6}-${q * 1.8} ${q * 0.6}-${q * 0.6} ${q * 1.8}-${q * 0.6}-${q * 1.8}-${q * 1.8}-${q * 0.6} ${q * 1.8}-${q * 0.6}z` }); })),
       g.d.lanes.map(([a, b, d]) => { const [x1, y1] = P(a); const [x2, y2] = P(b); const mx = (x1 + x2) / 2; const my = (y1 + y2) / 2; return s('g', { 'pointer-events': 'none' }, s('line', { x1, y1, x2, y2, stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }), Array.from({ length: d }, (_, i) => s('circle', { cx: mx + (i - (d - 1) / 2) * 9, cy: my, r: 3.6, fill: INK }))); }),
       PORTS.map((name, i) => {
-        const [x, y] = P(i); const here = name === g.port; const d = far.get(name); const seen = quotes.get(name); const short = hurt.get(name);
+        const [x, y] = P(i); const here = name === g.port; const d = far.get(name); const short = hurt.get(name);
         return s('g', { ...tappable(`${name}, ${here ? 'you are docked here' : plural(d, 'day')}`, () => { pick = pick === name || here ? null : name; story = null; refresh(); }, { 'data-id': name }), transform: `translate(${x} ${y})` },
           s('circle', { r: r + 14, fill: 'transparent' }), (pick === name || short) && s('circle', { r: r + 8, fill: 'none', stroke: short ? '#fff' : INK, 'stroke-width': 4, 'stroke-dasharray': short === 'closed' ? '5 5' : null }), planet(i, r * (0.86 + ((i * 7) % 4) * 0.09)),
-          s('text', { class: 'sl-n', y: r + 19, fill: INK, stroke: '#f3cf8a', 'stroke-width': 4, 'paint-order': 'stroke' }, name), s('text', { class: 'sl-s', y: r + 34, fill: INK, stroke: '#f3cf8a', 'stroke-width': 4, 'paint-order': 'stroke' }, short ? (short === 'closed' ? 'stopped' : `short of ${short.toLowerCase()}`) : here ? 'docked' : seen ? (g.day === seen ? "seen today" : `seen ${plural(g.day - seen, "day")} ago`) : 'never seen'),
           here && s('g', { transform: `translate(${r * 0.9} ${-r * 1.05}) rotate(38)` }, s('path', { d: 'M0-19Q9-8 7 9H-7Q-9-8 0-19z', fill: '#fbf0d6', stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }), s('path', { d: 'M-7 2L-14 13-7 10zM7 2L14 13 7 10z', fill: '#d8562c', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }), s('circle', { cy: -5, r: 3.4, fill: '#2e8c86', stroke: INK, 'stroke-width': 1.8 }), s('path', { d: 'M-4 10L0 19 4 10z', fill: '#f0b43f', stroke: INK, 'stroke-width': 1.6 })));
       }),
+      labels,
     ];
   }
 

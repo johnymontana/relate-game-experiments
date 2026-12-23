@@ -2,7 +2,7 @@
 
 *Four agencies, four schemas, no shared keys.* The connection only exists on your board.
 
-![Paper Trail on a phone](../../../docs/img/paper-trail.png)
+<img src="../../../docs/img/paper-trail.png" width="300" alt="Paper Trail on a phone">
 
 Somebody paid for the theft of the museum clock. The phone company, the bank, the vehicle registry and a few hotels
 each hold a piece of it, each in its own words. You have a limited number of warrants. Every answer becomes a card on
@@ -18,7 +18,7 @@ Play it at `#paper-trail`. Code: [`logic.js`](logic.js), [`view.js`](view.js). T
 | `bank` | `(:Holder {legal_name, contact})-[:HOLDS]->(:Account {acct_no})-[:PAID {amount, ref}]->(:Account)` |
 | `motors` | `(:Keeper {surname_first, kept_at})-[:KEEPS]->(:Vehicle {reg})-[:PASSED {at}]->(:Camera)` |
 | `hotels` | `(:Guest {signed, tel, car})-[:STAYED {night}]->(:Hotel)` |
-| `board` | `(:Fact {id, kind})-[:SAME|CALLED|PAID|SEEN {note, src}]->(:Fact)`: yours |
+| `board` | `(:Fact {id, kind})-[:SAME\|CALLED\|PAID\|SEEN {note, src}]->(:Fact)`: yours |
 
 The four agencies are sealed in the Lens while a case is open. After it closes you can look at what you missed.
 

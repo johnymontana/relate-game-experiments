@@ -6,6 +6,9 @@ import { h, clear, calm } from './ui.js';
 
 const CAP = 160; // nodes drawn at most
 
+// Without cross-origin isolation the browser's clock moves in steps of 0.1 ms, so anything quicker reads as zero.
+const span = (ms) => (ms < 0.1 && !globalThis.crossOriginIsolated ? 'under 0.1 ms' : `${ms.toFixed(globalThis.crossOriginIsolated ? 2 : 1)} ms`);
+
 export class Lens {
   constructor({ onToggle }) {
     this.open = false;
@@ -199,7 +202,7 @@ export class Lens {
     clear(this.feed, rows.map((e) => {
       const hide = this.sealed(e.db);
       return h('li', { style: { '--c': e.db.meta.color } },
-        h('span', { class: 'lens-who' }, h('b', {}, e.db.meta.label), h('span', {}, `${e.ms.toFixed(2)} ms, ${e.rows} ${e.rows === 1 ? 'row' : 'rows'}`)),
+        h('span', { class: 'lens-who' }, h('b', {}, e.db.meta.label), h('span', {}, `${span(e.ms)}, ${e.rows} ${e.rows === 1 ? 'row' : 'rows'}`)),
         h('code', {}, hide && e.wrote ? '(a write you should not see yet)' : e.cypher.replace(/\s+/g, ' ').trim()));
     }));
   }
