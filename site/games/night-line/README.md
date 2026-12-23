@@ -8,7 +8,7 @@ Lift the parcels and reach a harbour. The detectives never see you. They see tha
 and work out everywhere you could now be. Each one can read only one kind of ticket. After every move they compare
 notes over the radio, unless you jam it.
 
-Play it at `#night-line`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/night-line.test.js`](../../../test/night-line.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#night-line)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/night-line.test.js`](../../../test/night-line.test.js).
 
 ## The databases
 

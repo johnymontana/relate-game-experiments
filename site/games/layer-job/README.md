@@ -7,7 +7,7 @@
 Get into the vault room and out again. Doors, breakers, cameras and guards belong to four systems that were
 installed by four different contractors. They share the ids on the labels and nothing else.
 
-Play it at `#layer-job`. Code: [`logic.js`](logic.js), [`model.js`](model.js). Tests: [`test/layer-job.test.js`](../../../test/layer-job.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#layer-job)**. Code: [`logic.js`](logic.js), [`model.js`](model.js). Tests: [`test/layer-job.test.js`](../../../test/layer-job.test.js).
 
 ## The databases
 

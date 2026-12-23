@@ -8,7 +8,7 @@ Breed dragons for eight seasons. Buyers want particular traits and refuse foals 
 copies its pedigree from the seller's book into yours, which is when you may find that your two best dragons share a
 grandmother.
 
-Play it at `#studbook`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/studbook.test.js`](../../../test/studbook.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#studbook)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/studbook.test.js`](../../../test/studbook.test.js).
 
 ## The databases
 

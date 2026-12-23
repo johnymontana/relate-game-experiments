@@ -9,7 +9,7 @@ tale spreads overnight along friendships. The magistrate believes it only when d
 those tellers trace back to different first sources. Meanwhile a constable follows the tale backwards, one
 head a night. If the trail ends at someone you whispered to, you are caught.
 
-Play it at `#small-talk`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/small-talk.test.js`](../../../test/small-talk.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#small-talk)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/small-talk.test.js`](../../../test/small-talk.test.js).
 
 ## The databases
 

@@ -7,7 +7,7 @@
 Turn 160 credits into 2,500 in 24 days. Prices away from here are the ones you wrote down last time you visited, and news travels at the
 speed of ships.
 
-Play it at `#star-ledger`. Code: [`logic.js`](logic.js), [`model.js`](model.js). Tests: [`test/star-ledger.test.js`](../../../test/star-ledger.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#star-ledger)**. Code: [`logic.js`](logic.js), [`model.js`](model.js). Tests: [`test/star-ledger.test.js`](../../../test/star-ledger.test.js).
 
 ## The databases
 

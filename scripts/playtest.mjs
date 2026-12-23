@@ -1,5 +1,6 @@
 // Plays every game in a real browser, on a phone and on a desktop, and fails on any page error,
-// console error or sideways overflow. Usage: node scripts/playtest.mjs [slug ...] [--shots dir] [--scale 2]
+// console error or sideways overflow. Usage: node scripts/playtest.mjs [slug ...] [--shots dir] [--scale 2] [--url address]
+// With --url it plays a published copy instead of starting its own server.
 // At a scale above 1 the pictures are meant for people, so pop-up messages are left out of them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,12 +14,13 @@ const args = process.argv.slice(2);
 const at = args.indexOf('--shots');
 const shots = at >= 0 ? args.splice(at, 2)[1] : null;
 const sc = args.indexOf('--scale'); const scale = sc >= 0 ? Number(args.splice(sc, 2)[1]) : 1;
+const ur = args.indexOf('--url'); const url = ur >= 0 ? args.splice(ur, 2)[1].replace(/\/$/, '') : null;
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const all = fs.globSync('*.mjs', { cwd: path.join(root, 'scripts/play') }).map((f) => f.slice(0, -4)).sort();
 const slugs = args.length ? args : all;
 
-const server = await serve(0);
-const base = `http://localhost:${server.address().port}`;
+const server = url ? null : await serve(0);
+const base = url ?? `http://localhost:${server.address().port}`;
 const browser = await pw.chromium.launch();
 const SIZES = { phone: { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }, desktop: { viewport: { width: 1280, height: 800 } } };
 let failed = 0;
@@ -51,5 +53,5 @@ async function one(slug, size) {
 }
 const jobs = slugs.flatMap((x) => Object.keys(SIZES).map((z) => [x, z]));
 await Promise.all(Array.from({ length: 3 }, async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await one(...j); }));
-await browser.close(); server.close();
+await browser.close(); server?.close();
 process.exit(failed ? 1 : 0);

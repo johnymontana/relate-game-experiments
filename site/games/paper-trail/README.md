@@ -8,7 +8,7 @@ Somebody paid for the theft of the museum clock. The phone company, the bank, th
 each hold a piece of it, each in its own words. You have a limited number of warrants. Every answer becomes a card on
 your board, and when two agencies mention the same number their cards become one.
 
-Play it at `#paper-trail`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/paper-trail.test.js`](../../../test/paper-trail.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#paper-trail)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/paper-trail.test.js`](../../../test/paper-trail.test.js).
 
 ## The databases
 

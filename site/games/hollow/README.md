@@ -8,7 +8,7 @@ Put out every candle and reach the gate. Up to four wraiths hunt you, and each o
 walked into, or been told by another wraith. Bar a passage behind you and a wraith will still plan its route
 through it, because its own map says the passage is open. It finds out by walking into the bar.
 
-Play it at `#hollow`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/hollow.test.js`](../../../test/hollow.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#hollow)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/hollow.test.js`](../../../test/hollow.test.js).
 
 ## The databases
 

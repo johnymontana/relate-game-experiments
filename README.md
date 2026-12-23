@@ -1,25 +1,66 @@
+<a href="https://johnymontana.github.io/relate-game-experiments/"><img src="docs/img/banner.png" alt="Relate Game Cabinet. Twelve browser games. Each one runs on several graph databases at once. Posters for all twelve games."></a>
+
 # Relate Game Cabinet
 
-Twelve small games for phone and desktop browsers. Every one of them runs on **several separate graph databases at the
-same time**, in the page, with no server. The database is [Relate](https://github.com/relatedb/relate), Neo4j's embedded
-graph engine, compiled to WebAssembly.
+**[Play in your browser](https://johnymontana.github.io/relate-game-experiments/)**, on a phone or a desktop. There is nothing to install and no server behind it.
 
-This README is also the research report: what an embedded graph database is good for in a game, what splitting a game over
+Twelve small games, and every one of them runs on **several separate graph databases at the same time**, inside the page. The database is
+[Relate](https://github.com/relatedb/relate), Neo4j's embedded graph engine, compiled to WebAssembly.
+
+This page is also the research report: what an embedded graph database is good for in a game, what splitting a game over
 several of them adds, what it costs, how it compares with other systems, and when to leave it alone.
 
-![The top of the front page: posters for Small Talk, The Hollow, Fogline and Night Line](docs/img/hub-desktop.png)
+![Four of the games being played on phones: Small Talk, The Hollow, Both Ways and Night Line](docs/img/play.gif)
 
-```sh
-npm install
-npm start          # http://localhost:5173
-```
-
-Any static host will do for a release: `npm run build` writes the whole site to `dist/`.
-
-**Contents:** [Findings](#findings) · [The games](#the-games) · [What a graph adds](#what-a-graph-adds-to-a-game) ·
+**Contents:** [The games](#the-games) · [Findings](#findings) · [What a graph adds](#what-a-graph-adds-to-a-game) ·
 [Why several databases](#why-several-databases) · [Performance](#performance) · [Other systems](#compared-with-other-systems) ·
 [When not to](#when-not-to-use-one) · [Design rules](#design-rules-that-held-up) · [40 more ideas](#40-more-ideas) ·
-[Prior art](#prior-art) · [Wish list](#what-would-make-relate-better-for-games) · [How it is built](#how-it-is-built) · [Licences](#licences-of-what-is-included) · [Sources](#sources)
+[Prior art](#prior-art) · [Wish list](#what-would-make-relate-better-for-games) · [How it is built](#how-it-is-built) · [Licence](#licence) · [Sources](#sources)
+
+## The games
+
+<!-- games -->
+<table>
+<tr>
+<th colspan="4" align="left" valign="top">One graph per mind</th>
+</tr>
+<tr>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#small-talk"><img src="docs/posters/small-talk.png" alt="Play Small Talk"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#small-talk">Small Talk</a></b><br>Start a rumour. Every villager remembers it in a private database.<br><sub>Social stealth, 11 to 15 databases.<br><a href="site/games/small-talk/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#hollow"><img src="docs/posters/hollow.png" alt="Play The Hollow"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#hollow">The Hollow</a></b><br>Four wraiths hunt you, and each believes something different.<br><sub>Real-time chase, 3 to 5 databases.<br><a href="site/games/hollow/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#fogline"><img src="docs/posters/fogline.png" alt="Play Fogline"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#fogline">Fogline</a></b><br>Rivals plan from their own maps. Yours is wrong too, and you can make theirs worse.<br><sub>Territory war, 3 to 5 databases.<br><a href="site/games/fogline/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#night-line"><img src="docs/posters/night-line.png" alt="Play Night Line"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#night-line">Night Line</a></b><br>Slip across the city while each detective builds a different theory of where you are.<br><sub>Pursuit, 4 to 5 databases.<br><a href="site/games/night-line/README.md">How it works</a></sub></td>
+</tr>
+<tr>
+<th colspan="2" align="left" valign="top">Worlds you can copy</th>
+<th colspan="2" align="left" valign="top">One place, several layers</th>
+</tr>
+<tr>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#both-ways"><img src="docs/posters/both-ways.png" alt="Play Both Ways"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#both-ways">Both Ways</a></b><br>Split time to copy the world, then walk in both copies at once.<br><sub>Puzzle, 2 to 4 databases.<br><a href="site/games/both-ways/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#archipelago"><img src="docs/posters/archipelago.png" alt="Play Archipelago"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#archipelago">Archipelago</a></b><br>Every island is a food web in its own database. Move two foxes and watch what falls over.<br><sub>Ecology, 5 to 6 databases.<br><a href="site/games/archipelago/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#layer-job"><img src="docs/posters/layer-job.png" alt="Play Layer Job"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#layer-job">Layer Job</a></b><br>One building, four databases. Cut the power in one and see what it does to the rest.<br><sub>Heist, 4 databases.<br><a href="site/games/layer-job/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#rulebound"><img src="docs/posters/rulebound.png" alt="Play Rulebound"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#rulebound">Rulebound</a></b><br>The dungeon was built by graph-rewriting rules. You found some of them.<br><sub>Roguelike, 4 databases.<br><a href="site/games/rulebound/README.md">How it works</a></sub></td>
+</tr>
+<tr>
+<th colspan="4" align="left" valign="top">Books that never met</th>
+</tr>
+<tr>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#paper-trail"><img src="docs/posters/paper-trail.png" alt="Play Paper Trail"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#paper-trail">Paper Trail</a></b><br>Four agencies, four schemas, no shared keys. The connection only exists on your board.<br><sub>Detective, 5 databases.<br><a href="site/games/paper-trail/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#studbook"><img src="docs/posters/studbook.png" alt="Play Dragon Studbook"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#studbook">Dragon Studbook</a></b><br>Every house keeps its own pedigree book. One of them is lying.<br><sub>Breeding, 5 databases.<br><a href="site/games/studbook/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#grimoire"><img src="docs/posters/grimoire.png" alt="Play Grimoire"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#grimoire">Grimoire</a></b><br>Recipe books that have never met each other, and work together anyway.<br><sub>Crafting, 2 to 5 databases.<br><a href="site/games/grimoire/README.md">How it works</a></sub></td>
+<td width="25%" valign="top"><a href="https://johnymontana.github.io/relate-game-experiments/#star-ledger"><img src="docs/posters/star-ledger.png" alt="Play Star Ledger"></a><br><b><a href="https://johnymontana.github.io/relate-game-experiments/#star-ledger">Star Ledger</a></b><br>Buy low, sail on, sell high. Your prices are as old as your last visit.<br><sub>Trading, 3 databases, 7 more asleep.<br><a href="site/games/star-ledger/README.md">How it works</a></sub></td>
+</tr>
+</table>
+<!-- /games -->
+
+A poster starts its game. *How it works* leads to the schemas, the queries that carry the game, measurements, and how the same game would look in
+another system.
+
+### Look inside while you play
+
+Tap **Databases** in any game to open the *Graph Lens*: every open database, drawn live, with a box for your own read-only Cypher.
+Databases that would spoil the game stay sealed until it ends.
+
+![Small Talk with the Graph Lens open on one villager's database, showing who told them the rumour](docs/img/lens.png)
 
 ## Findings
 
@@ -37,31 +78,6 @@ Any static host will do for a release: `npm run build` writes the whole site to 
    heavy for one they try once.
 7. **How you model a walk matters more than which database you picked.** Moving a condition from a node property to a relationship type made one query about 300
    times faster.
-
-## The games
-
-<!-- games -->
-| | Game | Kind | Pattern | Databases open at once |
-|---|---|---|---|---|
-| <img src="docs/img/small-talk.png" width="110" alt=""> | **[Small Talk](site/games/small-talk/README.md)**<br>Start a rumour. Every villager remembers it in a private database. | Social stealth | One graph per mind | 11 to 15 |
-| <img src="docs/img/hollow.png" width="110" alt=""> | **[The Hollow](site/games/hollow/README.md)**<br>Four wraiths hunt you, and each believes something different. | Real-time chase | One graph per mind | 3 to 5 |
-| <img src="docs/img/fogline.png" width="110" alt=""> | **[Fogline](site/games/fogline/README.md)**<br>Rivals plan from their own maps. Yours is wrong too, and you can make theirs worse. | Territory war | One graph per mind | 3 to 5 |
-| <img src="docs/img/both-ways.png" width="110" alt=""> | **[Both Ways](site/games/both-ways/README.md)**<br>Split time to copy the world, then walk in both copies at once. | Puzzle | Worlds you can copy | 2 to 4 |
-| <img src="docs/img/night-line.png" width="110" alt=""> | **[Night Line](site/games/night-line/README.md)**<br>Slip across the city while each detective builds a different theory of where you are. | Pursuit | One graph per mind | 4 to 5 |
-| <img src="docs/img/layer-job.png" width="110" alt=""> | **[Layer Job](site/games/layer-job/README.md)**<br>One building, four databases. Cut the power in one and see what it does to the rest. | Heist | One place, several layers | 4 |
-| <img src="docs/img/paper-trail.png" width="110" alt=""> | **[Paper Trail](site/games/paper-trail/README.md)**<br>Four agencies, four schemas, no shared keys. The connection only exists on your board. | Detective | Books that never met | 5 |
-| <img src="docs/img/studbook.png" width="110" alt=""> | **[Dragon Studbook](site/games/studbook/README.md)**<br>Every house keeps its own pedigree book. One of them is lying. | Breeding | Books that never met | 5 |
-| <img src="docs/img/grimoire.png" width="110" alt=""> | **[Grimoire](site/games/grimoire/README.md)**<br>Recipe books that have never met each other, and work together anyway. | Crafting | Books that never met | 2 to 5 |
-| <img src="docs/img/archipelago.png" width="110" alt=""> | **[Archipelago](site/games/archipelago/README.md)**<br>Every island is a food web in its own database. Move two foxes and watch what falls over. | Ecology | Worlds you can copy | 5 to 6 |
-| <img src="docs/img/rulebound.png" width="110" alt=""> | **[Rulebound](site/games/rulebound/README.md)**<br>The dungeon was built by graph-rewriting rules. You found some of them. | Roguelike | One place, several layers | 4 |
-| <img src="docs/img/star-ledger.png" width="110" alt=""> | **[Star Ledger](site/games/star-ledger/README.md)**<br>Buy low, sail on, sell high. Your prices are as old as your last visit. | Trading | Books that never met | 3, 7 more asleep |
-<!-- /games -->
-
-Each has a page of its own with the schemas, the queries that carry the game, measurements, and how the same game would look in
-another system. Tap **Databases** in any game to open the *Graph Lens*: every open database, drawn live, with a box for your own read-only Cypher.
-Databases that would spoil the game stay sealed until it ends.
-
-![Small Talk with the Graph Lens open on one villager's database, showing who told them the rumour](docs/img/lens.png)
 
 ## What a graph adds to a game
 
@@ -90,20 +106,17 @@ There is also a benefit for the people making the game. A stuck state can be ins
 Relate runs one statement against one graph. A page can open as many graphs as it likes, each in its own `new RelateDb()`. So the
 application is the federation layer, and moving something between graphs is always two steps: read here, write there.
 
-```mermaid
-flowchart LR
-  subgraph page [One browser tab, one copy of the engine]
-    truth[(what is true)]
-    a[(what Ansel believes)]
-    b[(what Berta believes)]
-    c[(what the constable knows)]
-  end
-  truth -- "what Ansel can see" --> a
-  a -- "what Ansel says, which is not all of it" --> b
-  b -- "what Berta admits when asked" --> c
-```
+![Small Talk's databases for Ansel, Berta and Dame Edwy. Ansel's holds the path from you to Ansel. Berta's holds Ansel to Berta, without you. Dame Edwy's holds Ansel to Berta to Dame Edwy: one first source, and she wants two](docs/diagrams/one-graph-per-mind.nifdi.svg)
 
-These are the patterns the games use. Most games combine two or three.
+Because the code between the two steps belongs to the game, it is also where the game gets to decide things.
+
+![A read from the database of what is true, then logic.js decides whether they can see it, whether it is a lie, what it costs and how old it is, then a write to the database of what they believe](docs/diagrams/crossing-between-databases.nifdi.svg)
+
+The twelve games split their worlds in four ways.
+
+![One graph per mind, worlds you can copy, one place in several layers, and books that never met, each with the games that use it](docs/diagrams/four-ways-to-split-a-game.nifdi.svg)
+
+Up close there are ten patterns. Most games combine two or three.
 
 | Pattern | What it is for | Where to see it |
 |---|---|---|
@@ -122,7 +135,7 @@ These are the patterns the games use. Most games combine two or three.
 
 You could put everything in one graph and add `believedBy`, `timeline` or `pack` to every node and relationship. Three things go wrong.
 
-- Every pattern in every query needs that filter on every element. Miss one and a guard knows something he should not.
+- Every pattern in every query needs that filter on every element. Miss one and a guard knows something they should not.
 - Forgetting, forking and unloading become careful deletes. With separate graphs they are `free()` and one copy.
 - Different sources cannot keep different schemas, which is half the fun of Paper Trail.
 
@@ -138,6 +151,14 @@ Median milliseconds, with the 95th percentile in brackets. Node v22.24.0, Intel(
 
 Fourteen questions a game would ask, on the same generated data. Each engine runs in a fresh Node process with
 queries written in its own idiom, and the run fails if any two disagree about an answer. They did not.
+
+![Six charts comparing Relate, SQLite, LadybugDB, graphology and plain JavaScript. Relate is quickest of the databases at the shortest way across a map, and slow at copying a map and at finding rooms still linked to the capital](docs/charts/five-systems.svg)
+
+Of the three databases, Relate is quickest at the first two questions, and a hundred small stores cost it little memory, though SQLite's cost less. The bottom row is where it is slow.
+The bar for rooms still linked to the capital falls to 0.4 ms [once the data is remodelled](#two-rows-that-need-explaining).
+
+<details>
+<summary><b>All fourteen questions, with start-up, memory and download</b></summary>
 
 <!-- bench -->
 | Question | Relate | SQLite | LadybugDB | graphology | Plain JavaScript |
@@ -164,6 +185,8 @@ queries written in its own idiom, and the run fails if any two disagree about an
 | Memory added by the 100 stores | 7.3 MB | 4.0 MB | 913 MB | 5.4 MB | 0.9 MB |
 | Download | 17.37 MB, 5.80 MB gzipped | 0.91 MB, 0.42 MB gzipped | 27.26 MB, 4.69 MB gzipped | 0.07 MB, 0.01 MB gzipped | nothing |
 <!-- /bench -->
+
+</details>
 
 What to take from it:
 
@@ -198,6 +221,11 @@ what you walk along on the relationship type.
 Each game was played by script in Chromium at phone size, first at full speed and then with the processor slowed four times. A crossing is one read from
 a database followed by a write to, or a parameter for, another.
 
+![For each game, the typical statement and the slowest in twenty, on a desktop processor and on one slowed four times. All stay under one frame, 16.7 ms](docs/charts/in-play.svg)
+
+<details>
+<summary><b>Every game in numbers</b></summary>
+
 <!-- browser -->
 | Game | Most open at once | Nodes, relationships | Statements in a scripted session | Crossings | Median, 95th percentile | On a CPU 4× slower | Slowest at 4× | Game opens in (1×, 4×) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -214,6 +242,8 @@ a database followed by a write to, or a parameter for, another.
 | Rulebound | 4 | 97, 123 | 3,660 | 98 | 0.14, 1.2 ms | 0.79, 5.0 ms | 42 ms | 78, 426 ms |
 | Star Ledger | 3 | 95, 247 | 4,146 | 152 | 0.30, 1.1 ms | 1.2, 4.6 ms | 53 ms | 143, 461 ms |
 <!-- /browser -->
+
+</details>
 
 - The engine starts in 0.1 to 0.8 s once it has arrived. On a real connection the 5.8 MB download decides how long the first visit takes. Later visits can come from the browser's cache.
 - **Warm the engine up.** The first use of each kind of statement took 40 to 160 ms while the browser compiled that part of the engine. Running ten throwaway
@@ -246,6 +276,8 @@ belief system is about 200 lines.
 
 ## When not to use one
 
+![Ask in order. Changes every frame: plain numbers or an ECS. Shared between devices: a database on a server. A table: SQLite or JSON. Someone can be wrong about it, or rules follow the connections: Relate. None of these: plain JavaScript](docs/diagrams/which-one-to-use.nifdi.svg)
+
 - **Anything per frame.** Positions, physics, particles, animation.
 - **Dense grids.** A tile map with no interesting connections is an array.
 - **Tables.** Inventories, scores, settings. SQLite or a JSON file.
@@ -271,7 +303,8 @@ belief system is about 200 lines.
 
 Grouped by pattern, with the databases each would open. The first two were designed for this cabinet and are the next to build.
 
-**One graph per mind**
+<details>
+<summary><b>One graph per mind</b>: Honeypot, Table Plan, Courtroom and 6 more</summary>
 
 1. **Honeypot.** You build the fake network, and an intruder maps it into a graph of their own. *Real network, decoy layer, intruder's map.*
 2. **Table Plan.** Seat a wedding where every guest has their own version of the feud. *Families, one per guest, seating.*
@@ -283,7 +316,10 @@ Grouped by pattern, with the databases each would open. The first two were desig
 8. **Double agent.** Feed two agencies stories that must each be consistent, and that must never meet. *Truth, agency A, agency B.*
 9. **Telephone.** Pass a drawing described as a graph along a line of players and compare the ends. *One per player.*
 
-**Worlds you can copy**
+</details>
+
+<details>
+<summary><b>Worlds you can copy</b>: Closed loop, What the general saw, Garden of forks and 2 more</summary>
 
 10. **Closed loop.** Each day is a copy of the first. You may carry one node out of it. *Template, today, you.*
 11. **What the general saw.** Replay a lost battle, changing one order, and compare the graphs. *History, one per attempt.*
@@ -291,7 +327,10 @@ Grouped by pattern, with the databases each would open. The first two were desig
 13. **Undo wizard.** Spells roll the room back, but only the part connected to you. *Room, one per checkpoint.*
 14. **Civic planner.** Fork the city, try the bypass, let voters compare. *City, one per proposal, voters.*
 
-**One place, several layers**
+</details>
+
+<details>
+<summary><b>One place, several layers</b>: Ship in trouble, Metro planner, Haunted switchboard and 3 more</summary>
 
 15. **Ship in trouble.** Air, power, water and crew on one deck plan. Fire moves between layers. *One per system.*
 16. **Metro planner.** Tracks, timetables, passengers, politics. *One per department.*
@@ -300,7 +339,10 @@ Grouped by pattern, with the databases each would open. The first two were desig
 19. **Stagecraft.** Lighting, sound, props and actors' cues, and one missed cue. *One per crew.*
 20. **Root and branch.** Trees trade above ground by pollen and below by fungus. *Canopy, soil, seasons.*
 
-**Books that never met**
+</details>
+
+<details>
+<summary><b>Books that never met</b>: Antiques dealer, Alchemist's correspondence, Border crossing and 4 more</summary>
 
 21. **Antiques dealer.** Trace a painting through auction books that disagree. *One per auction house, your ledger.*
 22. **Alchemist's correspondence.** Letters in different notations describe the same reaction. *One per author, your lab book.*
@@ -310,7 +352,10 @@ Grouped by pattern, with the databases each would open. The first two were desig
 26. **Mod mixer.** Players publish packs as single files, and every combination works. *One per pack, save.*
 27. **Ship's log.** Reconstruct a voyage from the captain's, cook's and stowaway's diaries. *One per diary, chart.*
 
-**Rules as data**
+</details>
+
+<details>
+<summary><b>Rules as data</b>: Law maker, Rule-changing chess, Language garden and 2 more</summary>
 
 28. **Law maker.** Each law is a pattern and a consequence. Citizens look for loopholes. *Statutes, society, precedent.*
 29. **Rule-changing chess.** Win a piece, change a rule. *Rules, board.*
@@ -318,19 +363,27 @@ Grouped by pattern, with the databases each would open. The first two were desig
 31. **Automaton workshop.** Build creatures whose behaviour graphs can be cut and joined. *One per creature, arena.*
 32. **Spell grammar.** Spells are graph rewrites that players compose and trade. *Spellbook, world, one per wizard.*
 
-**Regions that sleep**
+</details>
+
+<details>
+<summary><b>Regions that sleep</b>: Postal service, Generation ship, Pocket kingdoms and 1 more</summary>
 
 33. **Postal service.** Towns catch up on what happened when the post arrives. *Roads, one per town, mailbag.*
 34. **Generation ship.** Decks sealed for a century develop their own customs. *One per deck, ship.*
 35. **Pocket kingdoms.** Each player's realm is a file. Visit a friend's by opening theirs. *Yours, theirs, treaty.*
 36. **Night market.** Stalls exist only while someone walks past. *Street, one per open stall, purse.*
 
-**Beyond play**
+</details>
+
+<details>
+<summary><b>Beyond play</b>: Quest debugger, Economy lint, Memory for AI characters and 1 more</summary>
 
 37. **Quest debugger.** Load quests, items and dialogue as graphs and ask for quests that cannot be finished.
 38. **Economy lint.** Find crafting loops that mint money before players do.
 39. **Memory for AI characters.** One graph per character, with sources and dates, as the store behind a language model. The model talks. The graph decides what the character knows.
 40. **Playtest replay.** Keep each session as a graph of decisions and look for the paths nobody took.
+
+</details>
 
 ## Prior art
 
@@ -359,6 +412,13 @@ In the order this project would ask for them.
 
 ## How it is built
 
+![view.js asks logic.js, which goes through relate.js to one Relate engine holding every open database. The Graph Lens reads through relate.js too](docs/diagrams/how-it-is-built.nifdi.svg)
+
+```sh
+npm install
+npm start          # http://localhost:5173
+```
+
 No framework and no bundler. The site is plain ES modules in [`site/`](site), and each game is a folder with three parts:
 
 - `logic.js` has the rules and every Cypher statement, and never touches the page. The tests and benchmarks run it in Node.
@@ -372,22 +432,33 @@ few ways data can cross between them. The engine loads once and moving between g
 |---|---|
 | `npm start` | Serves the site on port 5173 |
 | `npm test` | Rules, winnability, and agreement between the databases and their plain JavaScript twins |
-| `npm run playtest` | Plays all twelve games in Chromium at phone and desktop size. Fails on any error or sideways scroll |
+| `npm run playtest` | Plays all twelve games in Chromium at phone and desktop size. Fails on any error or sideways scroll. Add `-- --url <address>` to test a published copy |
 | `npm run bench` | The five-engine comparison. Needs `cd bench && npm install` once |
 | `npm run measure` | Browser timings. Add `-- --slow 4` for a slower processor |
-| `npm run docs` | Writes the measured numbers into these pages |
+| `npm run docs` | Writes the measured numbers into these pages and draws the charts |
+| `npm run pictures` | Makes the banner, the posters and the moving picture. Needs ffmpeg |
 | `npm run build` | Static site in `dist/` |
 
-`playtest`, `measure` and the screenshots need [Playwright](https://playwright.dev) installed.
+`playtest`, `measure` and `pictures` need [Playwright](https://playwright.dev) installed.
 
+
+**Diagrams.** The files in [`docs/diagrams/`](docs/diagrams) were made with [nifdi](https://nifdi.app). Each `.nifdi.svg` is a picture that also carries its own editable source, so
+open it in nifdi to change it, or let an AI agent edit it through the [`@nifdi/mcp`](https://www.npmjs.com/package/@nifdi/mcp) server. The bar and dot charts are not diagrams but data:
+`npm run docs` draws them from the benchmark files.
+
+**Publishing.** Every push to `main` is tested, built and put on GitHub Pages by [`pages.yml`](.github/workflows/pages.yml). It needs one setting, once: *Settings → Pages → Source: GitHub Actions*.
+Any other static host will do as well, because `npm run build` writes the whole site to `dist/` with relative paths.
 
 **Checks behind the claims.** Every game is tested for winnability with scripted players. Where a plain JavaScript twin exists, the tests compare the two after each move. All timing comes from one
 Linux machine with an Intel Xeon processor and Chromium. Times on your hardware will differ, and the ratios are more trustworthy than the numbers.
 
-## Licences of what is included
+## Licence
 
-Relate is Apache-2.0. The typefaces come from [Fontsource](https://fontsource.org) and are under the SIL Open Font License, apart from Special Elite, which is Apache-2.0. Their licence texts are copied next to them in `dist/vendor/fonts`.
-This repository has no licence of its own yet.
+This repository is under the [Apache License 2.0](LICENSE). What it includes from others keeps its own licence:
+
+- **Relate** is Apache-2.0. It lists the software inside it in its own [third-party notices](https://github.com/relatedb/relate/blob/main/THIRDPARTY-NOTICES.md).
+- **The typefaces** come from [Fontsource](https://fontsource.org) and are under the SIL Open Font License, apart from Special Elite, which is Apache-2.0. Their licence texts are copied next to them in `dist/vendor/fonts`.
+- **The icons in the diagrams** are from [Iconoir](https://iconoir.com), under the MIT licence.
 
 ## Sources
 

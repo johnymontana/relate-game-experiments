@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "Playable browser games that each run on several Relate graph databases at once",
+  "license": "Apache-2.0",
+  "homepage": "https://johnymontana.github.io/relate-game-experiments/",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
@@ -11,7 +13,8 @@
     "playtest": "node scripts/playtest.mjs",
     "measure": "node scripts/measure.mjs",
     "bench": "node bench/run.mjs",
-    "docs": "node scripts/docs.mjs"
+    "docs": "node scripts/docs.mjs",
+    "pictures": "node scripts/pictures.mjs"
   },
   "engines": {
     "node": ">=22"

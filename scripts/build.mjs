@@ -11,6 +11,7 @@ for (const [to, from] of vendored()) {
   fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true });
   fs.copyFileSync(from, path.join(out, to));
 }
+fs.copyFileSync(path.join(root, 'LICENSE'), path.join(out, 'licenses/LICENSE.txt'));
 const all = fs.globSync('**/*', { cwd: out, withFileTypes: true }).filter((d) => d.isFile());
 const bytes = all.reduce((n, d) => n + fs.statSync(path.join(d.parentPath, d.name)).size, 0);
 console.log(`dist/: ${all.length} files, ${(bytes / 1e6).toFixed(1)} MB`);

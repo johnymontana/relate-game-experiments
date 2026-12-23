@@ -7,7 +7,7 @@
 Mix two things and see what you get. Fill three orders and you earn another recipe book. Every new book works on everything
 you already own, and your old books work on whatever the new one brings, although neither was written with the other in mind.
 
-Play it at `#grimoire`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Packs: [`scripts/packs`](../../../scripts/packs). Tests: [`test/grimoire.test.js`](../../../test/grimoire.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#grimoire)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Packs: [`scripts/packs`](../../../scripts/packs). Tests: [`test/grimoire.test.js`](../../../test/grimoire.test.js).
 
 ## The databases
 

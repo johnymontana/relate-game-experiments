@@ -7,7 +7,7 @@
 Three or four islands, twelve kinds of life, one ferry. Too many mouths and the food runs out. Too few hunters and the
 grazers eat everything. Keep enough species going until the last year.
 
-Play it at `#archipelago`. Code: [`logic.js`](logic.js), [`model.js`](model.js). Tests: [`test/archipelago.test.js`](../../../test/archipelago.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#archipelago)**. Code: [`logic.js`](logic.js), [`model.js`](model.js). Tests: [`test/archipelago.test.js`](../../../test/archipelago.test.js).
 
 ## The databases
 

@@ -7,7 +7,7 @@
 Hold enough regions or take every rival capital. Everyone, you included, plans from their own database of what
 they last saw. A bluff writes a false garrison into every rival's database for one turn, and they plan around it.
 
-Play it at `#fogline`. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/fogline.test.js`](../../../test/fogline.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#fogline)**. Code: [`logic.js`](logic.js), [`view.js`](view.js). Tests: [`test/fogline.test.js`](../../../test/fogline.test.js).
 
 ## The databases
 

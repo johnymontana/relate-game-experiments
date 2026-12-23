@@ -8,7 +8,7 @@ A small roguelike without dice. Each floor grows from a single edge by applying 
 and put its key on this side". The cards in your hand are rules of the same kind, and playing one rewrites the floor you
 are standing on.
 
-Play it at `#rulebound`. Code: [`rules.js`](rules.js), [`logic.js`](logic.js). Tests: [`test/rulebound.test.js`](../../../test/rulebound.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#rulebound)**. Code: [`rules.js`](rules.js), [`logic.js`](logic.js). Tests: [`test/rulebound.test.js`](../../../test/rulebound.test.js).
 
 ## The databases
 

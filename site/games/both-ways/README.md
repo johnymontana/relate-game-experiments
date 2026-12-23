@@ -7,7 +7,7 @@
 Collect the gems and reach the exit. One world never has enough in it. Split time and you have two, identical at
 that moment and independent from then on. You can step between them at will, and what you carry comes with you.
 
-Play it at `#both-ways`. Code: [`logic.js`](logic.js), [`levels.js`](levels.js), [`solver.js`](solver.js). Tests: [`test/both-ways.test.js`](../../../test/both-ways.test.js).
+**[Play it](https://johnymontana.github.io/relate-game-experiments/#both-ways)**. Code: [`logic.js`](logic.js), [`levels.js`](levels.js), [`solver.js`](solver.js). Tests: [`test/both-ways.test.js`](../../../test/both-ways.test.js).
 
 ## The databases
 
