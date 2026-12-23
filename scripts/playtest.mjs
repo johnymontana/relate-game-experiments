@@ -33,6 +33,7 @@ async function one(slug, size) {
   try {
     await page.goto(`${base}/?fast&nohelp${play.query ?? ''}#${slug}`);
     await page.waitForFunction(() => globalThis.__arcade?.ready && (globalThis.__arcade.game || globalThis.__arcade.errors.length), null, { timeout: 30000 });
+    if (await page.evaluate(() => !globalThis.__arcade.game)) throw new Error(`did not start: ${await page.evaluate(() => globalThis.__arcade.errors.join(' '))}`);
     await page.waitForTimeout(80);
     await shot('start');
     const tap = async (act) => page.locator(`[data-act="${act}"]`).first().click({ timeout: 4000 });

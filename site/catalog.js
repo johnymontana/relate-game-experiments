@@ -119,4 +119,15 @@ export const GAMES = [
       'A gate needs a key, and the key is always somewhere on your side.'],
     dbs: [['Grammar', '#ff9d4d', 'every rule, stored as a before-and-after graph'], ['Mission', '#c9a6ff', 'the story of this floor, grown by those rules'], ['Dungeon', '#7fd0a4', 'what is really there'], ['Your memory', '#ffd45c', 'what you have seen, and when']],
   },
+  {
+    slug: 'star-ledger', title: 'Star Ledger', kind: 'Trading', count: '3 databases, 8 more asleep', time: '10 min',
+    line: 'Buy low, sail on, sell high. Your prices are as old as your last visit.',
+    goal: 'Turn 160 credits into 2,500 in 24 days.',
+    how: ['Plants sell what they make cheaply, and pay well for what they need. Buying pushes a price up and selling pushes it down.',
+      'Tap a planet to see what it makes, what it needs, and what you paid attention to last time you were there.',
+      'News arrives late, at the speed of ships. Follow a story down the supply lines to see who runs short next.',
+      'A bigger hold is worth having early.',
+      'Sell up before the last day. Only cash counts.'],
+    dbs: [['Sector chart', '#e9b949', 'ports, lanes, plants, and which plant feeds which'], ['Your ledger', '#f4ead2', 'prices you saw and when, news, trades, cargo'], ['One market', '#5fb0a5', 'open only while you are docked, then written out and closed']],
+  },
 ];

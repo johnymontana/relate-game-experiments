@@ -1,0 +1,18 @@
+@font-face{font-family:"Krona One";font-weight:400;font-display:swap;src:url(../../vendor/fonts/krona-one-400.woff2) format("woff2")}
+.play[data-game=star-ledger]{--bg:#e2a336;--fg:#fbf0d6;--panel:#17403f;--line:#4b7a74;--accent:#f0b43f;--on-accent:#22180a;--display:"Krona One",sans-serif}
+.play[data-game=star-ledger] .bar h1{font-weight:400;font-size:17px}
+.play[data-game=star-ledger] h2{font-weight:400;font-size:18px;line-height:1.35}
+.sl-n{font:400 13px var(--display);text-anchor:middle;pointer-events:none}
+.sl-s{font:700 13px var(--body);text-anchor:middle;pointer-events:none}
+.sl-goods{display:grid;gap:4px}
+.sl-row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid #4b7a7466;padding-bottom:4px}
+.sl-row span{font-size:14px;opacity:.8}.sl-row b{display:block;line-height:1.15}
+.sl-row .btn{min-width:80px;padding:6px 8px;min-height:42px}
+.sl-row .btn.up{background:#b9482a;border-color:#b9482a;color:#fff}
+.sl-row .btn.dn{background:#f0b43f;border-color:#f0b43f;color:#22180a}
+.sl-q{display:flex;gap:6px;align-items:center}
+.sl-q .btn{min-width:52px;padding:4px 10px;min-height:38px}
+.sl-q .btn[aria-pressed=true]{background:#fbf0d6;color:#17403f}
+.sl-news{border-left:4px solid #e2703a;padding-left:10px;display:grid;gap:4px}
+.sl-news p{margin:0}
+.sl-run{display:block;width:100%;text-align:left;border:0;background:#0d302f;border-radius:6px;padding:8px 10px;margin-top:4px;line-height:1.3}
