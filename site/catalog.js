@@ -86,4 +86,15 @@ export const GAMES = [
       'Rare traits need two copies of the gene, one from each parent.'],
     dbs: [['Your studbook', '#e0503c', 'your dragons and all their known ancestors'], ['One book per house', '#7fb08a', 'what each rival claims'], ['Crown registry', '#e8c25a', 'witnessed hatchings, incomplete but true']],
   },
+  {
+    slug: 'grimoire', title: 'Grimoire', kind: 'Crafting', count: '2 to 5 databases', time: '10 min',
+    line: 'Recipe books that have never met each other, and work together anyway.',
+    goal: 'Fill twelve orders before you run out of candles.',
+    how: ['Tap two jars, then mix. A mix that does nothing costs a candle. A mix that works is free.',
+      'Every jar shows its traits. Recipes ask for traits, not for particular jars.',
+      'Tap an order to read what its recipe wants.',
+      'Filling three orders earns another book. Its recipes work on everything you already own, and the other way round.',
+      'When two recipes fit, the more demanding one wins.'],
+    dbs: [['The Hearth Book', '#e0a03a', 'a read-only .rl file with its own things and recipes'], ['Tide, Peak and Moon', '#4fa3b5', 'three more, opened as you earn them'], ['Your notes', '#f0cf6b', 'what you found and what it came from']],
+  },
 ];
