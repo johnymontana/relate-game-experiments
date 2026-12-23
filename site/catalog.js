@@ -108,4 +108,15 @@ export const GAMES = [
       'A crown marks a species that somebody there cannot live without.'],
     dbs: [['Almanac', '#f7e6a1', 'what eats what, anywhere'], ['Atlas', '#ffffff', 'islands, currents and the ferry log'], ['One per island', '#f4a259', 'who lives there, and who eats whom'], ['Forecasts', '#b388c9', 'copies, run ahead and thrown away']],
   },
+  {
+    slug: 'rulebound', title: 'Rulebound', kind: 'Roguelike', count: '4 databases', time: '8 min',
+    line: 'The dungeon was built by graph-rewriting rules. You found some of them.',
+    goal: 'Get down four floors and out alive, with as much gold as you can carry.',
+    how: ['Tap a room next to you to walk there. Tap one further off to go back through rooms you know are clear.',
+      'A monster takes its number from your health, less your blade. Then it is gone. There are no dice.',
+      'The map is only your memory. Monsters with a red eye hunt you, and rooms you have not looked at lately may have changed.',
+      'Each card is a rule: the picture shows the dungeon before and after. Tap a card, then a glowing room.',
+      'A gate needs a key, and the key is always somewhere on your side.'],
+    dbs: [['Grammar', '#ff9d4d', 'every rule, stored as a before-and-after graph'], ['Mission', '#c9a6ff', 'the story of this floor, grown by those rules'], ['Dungeon', '#7fd0a4', 'what is really there'], ['Your memory', '#ffd45c', 'what you have seen, and when']],
+  },
 ];

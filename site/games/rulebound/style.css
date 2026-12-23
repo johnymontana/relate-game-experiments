@@ -1,0 +1,18 @@
+@font-face{font-family:"Pirata One";font-weight:400;font-display:swap;src:url(../../vendor/fonts/pirata-one-400.woff2) format("woff2")}
+.play[data-game=rulebound]{--bg:#25211f;--fg:#f2e6d0;--panel:#171413;--line:#594c42;--accent:#ff9d3c;--on-accent:#241203;--display:"Pirata One",serif}
+.play[data-game=rulebound] .bar h1,.play[data-game=rulebound] h2{font-weight:400;font-size:27px}
+.rb-t{font:400 19px var(--display);text-anchor:middle;pointer-events:none}
+.rb-hp{display:inline-flex;gap:2px;vertical-align:-2px;margin-left:4px}
+.rb-hp i{width:9px;height:14px;border-radius:2px;background:#4b2a26}
+.rb-hp i.on{background:#e2472f}
+.rb-hand{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rb-card{border:2px solid var(--line);border-radius:6px;background:#efe0c0;color:#2a1a10;padding:5px 5px 6px;text-align:center;min-width:0}
+.rb-card b{display:block;font:400 19px/1.1 var(--display)}
+.rb-card svg{width:100%;height:auto;display:block}
+.rb-card[aria-pressed=true]{border-color:#ff9d3c;box-shadow:0 0 0 3px #ff9d3c}
+.rb-card.no{opacity:.55}
+.rb-log{min-height:2.8em}
+@media(min-width:780px){.rb-hand{grid-template-columns:1fr 1fr}}
+.rb-glow{animation:rb-glow 1s infinite alternate}
+@keyframes rb-glow{to{stroke-opacity:.35}}
+@media(prefers-reduced-motion:reduce){.rb-glow{animation:none}}
