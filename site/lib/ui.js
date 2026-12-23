@@ -59,9 +59,10 @@ export function toaster(host) {
   const box = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' });
   host.append(box);
   return (msg, tone = '') => {
+    for (const old of box.children) if (old.textContent === msg) old.remove();
     const t = h('div', { class: `toast ${tone}` }, msg);
     box.append(t);
-    while (box.children.length > 3) box.firstChild.remove();
+    while (box.children.length > 2) box.firstChild.remove();
     setTimeout(() => t.classList.add('out'), 3200);
     setTimeout(() => t.remove(), 3600);
   };

@@ -1,0 +1,16 @@
+@font-face{font-family:"Unbounded";font-weight:700;font-display:swap;src:url(../../vendor/fonts/unbounded-700.woff2) format("woff2")}
+.play[data-game=both-ways]{--hue:#ff5b3a;--bg:var(--hue);--fg:#fff;--panel:#131313;--line:#3c3c3c;--accent:#fff;--on-accent:#131313;--display:"Unbounded",sans-serif}
+.play[data-game=both-ways] .bar h1{font-size:18px}
+.play[data-game=both-ways] .dlg h2{font-size:24px}
+.play[data-game=both-ways] .board{background:var(--hue);transition:background .25s}
+.bw-room{transition:fill .2s}
+.bw-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bw-lines button{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:var(--c);display:block}
+.bw-lines button[aria-current=true]{border-color:#fff}
+.bw-lines svg{display:block;width:100%}
+.bw-lines .bw-slot{border:2px dashed #666;background:none;color:#fff;min-height:88px;font-weight:700}
+.bw-lines .bw-slot:disabled{color:#8a8a8a}
+.bw-bag{display:flex;align-items:center;gap:4px;min-height:34px}
+.bw-bag svg{width:34px;height:34px}
+@media(max-width:779px){.bw-lines svg{max-height:96px}}
+@media(min-width:780px){.bw-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}

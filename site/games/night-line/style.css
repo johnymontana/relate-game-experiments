@@ -1,0 +1,15 @@
+@font-face{font-family:"Overpass";font-weight:700;font-display:swap;src:url(../../vendor/fonts/overpass-700.woff2) format("woff2")}
+.play[data-game=night-line]{--bg:#e9edeb;--fg:#fff;--panel:#161616;--line:#4a4a4a;--accent:#ffd500;--on-accent:#161616;--display:"Overpass",sans-serif}
+.play[data-game=night-line] .bar h1{font-size:23px;padding-top:4px}
+.nl-num{font:700 14px var(--display);text-anchor:middle;fill:#fff;pointer-events:none}
+.nl-tag{font:700 13px var(--display);text-anchor:middle;pointer-events:none}
+.nl-cops{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
+.nl-cops button{min-height:48px;padding:4px 8px;border:2px solid #4a4a4a;border-radius:8px;background:#262626;text-align:left;line-height:1.2;font-size:14px}
+.nl-cops button b{display:block;font-size:18px}
+.nl-cops button[aria-pressed=true]{border-color:#ffd500}
+.nl-cops i{display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--c);box-shadow:0 0 0 1.5px #fff;margin-right:6px}
+.nl-way{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.nl-way i{width:22px;height:8px;border-radius:4px;background:var(--c);flex:none;box-shadow:0 0 0 2px #fff}
+.nl-way span{font-weight:400;font-size:15px}
+.nl-ways{display:grid;gap:6px}
+.nl-kit{display:flex;align-items:center;gap:6px}
