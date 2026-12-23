@@ -1,0 +1,21 @@
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(../../vendor/fonts/grenze-gotisch-700.woff2) format("woff2")}
+.play[data-game=studbook]{--bg:#5a1420;--fg:#fbeccb;--panel:#35090f;--line:#8a3a41;--accent:#e8b93f;--on-accent:#2b0a08;--display:"Grenze Gotisch",serif}
+.play[data-game=studbook] .bar h1{font-size:clamp(23px,2.4vw,29px)}
+.sb-list{position:absolute;inset:0;overflow:auto;padding:12px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.sb-list h2{font:700 27px/1 var(--display);color:#e8b93f}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.sb-card{position:relative;display:grid;justify-items:center;padding:4px 4px 7px;border:2px solid #8a3a41;border-radius:10px;background:#f3e0b5;color:#35090f;font-size:15px;line-height:1.15}
+.sb-card svg{width:100%;height:auto;display:block}
+.sb-card b{font:700 20px/1 var(--display)}
+.sb-card[aria-pressed=true]{border-color:#e8b93f;box-shadow:0 0 0 3px #e8b93f}
+.sb-card[data-spent=true]{opacity:.6}
+.sb-card .sex{position:absolute;left:7px;top:3px;font-size:17px;font-weight:700}
+.sb-orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sb-order{padding:8px 10px;border:2px solid #e8b93f;border-radius:10px;background:#35090f;text-align:left;font-size:15px;line-height:1.3}
+.sb-order b{font:700 20px/1 var(--display);color:#e8b93f;display:block}
+.sb-order.fit{background:#e8b93f;color:#2b0a08}.sb-order.fit b{color:#2b0a08}
+.sb-tree{display:block;width:100%}
+.sb-tree text{font:700 15px var(--display);fill:#35090f}
+.sb-risk{height:12px;border-radius:6px;background:#1d0508;overflow:hidden}.sb-risk i{display:block;height:100%;background:var(--c)}
+@media(max-width:779px){.play[data-game=studbook] .side{max-height:50dvh}.sb-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media(min-width:780px){.sb-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
